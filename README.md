@@ -7,7 +7,7 @@ Live at <https://raphaelbp12.github.io/youtube-playlist/>.
 ## Features
 
 - **Loop a section of a video**: paste a YouTube link, choose a start and end
-  time with the two-knob slider or the text inputs (`m:ss.s`), and the video
+  time with the two-knob slider or the text inputs (`m:ss.ss`), and the video
   jumps back to the start whenever it reaches the end.
 - **Repeats**: choose how many times the section plays before moving on
   (default 1). There is only one section for now, so playback wraps around to
