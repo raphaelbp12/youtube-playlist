@@ -7,17 +7,22 @@ describe('clampRange', () => {
   })
 
   it('limits the range to the video length', () => {
-    expect(clampRange({ start: -5, end: Infinity }, 100.04)).toEqual({ start: 0, end: 100 })
+    expect(clampRange({ start: -5, end: Infinity }, 100.004)).toEqual({ start: 0, end: 100 })
   })
 
   it('never lets the end pass the real video length', () => {
-    expect(clampRange({ start: 0, end: Infinity }, 100.06)).toEqual({ start: 0, end: 100 })
+    expect(clampRange({ start: 0, end: Infinity }, 100.006)).toEqual({ start: 0, end: 100 })
     expect(clampRange({ start: 0, end: Infinity }, 100.1).end).toBe(100.1)
     expect(clampRange({ start: 0, end: Infinity }, 100).end).toBe(100)
-    expect(clampRange({ start: 0, end: 500 }, 100.06).end).toBe(100)
-    for (const d of [100.01, 100.05, 100.06, 100.09, 0.7, 59.99]) {
+    expect(clampRange({ start: 0, end: 500 }, 100.006).end).toBe(100)
+    for (const d of [100.001, 100.005, 100.006, 100.009, 100.01, 0.7, 59.99]) {
       expect(clampRange({ start: 0, end: Infinity }, d).end).toBeLessThanOrEqual(d)
     }
+  })
+
+  it('keeps hundredths', () => {
+    expect(clampRange({ start: 10.01, end: 20.99 }, 100)).toEqual({ start: 10.01, end: 20.99 })
+    expect(clampRange({ start: 0, end: 100.01 }, 100.01)).toEqual({ start: 0, end: 100.01 })
   })
 
   it('keeps start at least half a second before end', () => {

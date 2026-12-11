@@ -42,9 +42,11 @@ In scope: the files above, `TimeInput` display, and their tests. Review gate: `n
 
 | Phase | Title | Status | Dependencies | File |
 | --- | --- | --- | --- | --- |
-| 2 | Hundredths precision and nudge buttons | pending | none | [phase-2.md](phase-2.md) |
+| 2 | Hundredths precision and nudge buttons | complete | none | [phase-2.md](phase-2.md) |
 
 ## Phase 2 - Hundredths precision and nudge buttons
 
-- 2.1 - Move time precision to hundredths - pending - no dependencies.
-- 2.2 - Add nudge buttons to Start and End - pending - depends on 2.1.
+Status: complete. Outcome: times are stored and shown in hundredths, and Start and End each have 16-button nudge rows; the in-app check is still to be done by the user.
+
+- 2.1 - Move time precision to hundredths - complete - no dependencies.
+- 2.2 - Add nudge buttons to Start and End - complete - depends on 2.1.

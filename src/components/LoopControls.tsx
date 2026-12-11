@@ -1,6 +1,7 @@
 import { Group, NumberInput, RangeSlider, Stack } from '@mantine/core'
 import { clampRange, clampRepeats, MAX_REPEATS, MIN_LOOP_LENGTH, type LoopRange } from '../lib/loop'
 import { formatTime } from '../lib/time'
+import { NudgeButtons } from './NudgeButtons'
 import { TimeInput } from './TimeInput'
 
 interface Props {
@@ -49,12 +50,19 @@ export function LoopControls({
         aria-label="Loop range"
       />
       <Group justify="space-between" align="flex-start">
-        <TimeInput
-          label="Start"
-          value={range.start}
-          disabled={disabled}
-          onCommit={(start) => apply({ ...range, start })}
-        />
+        <Stack gap={4}>
+          <TimeInput
+            label="Start"
+            value={range.start}
+            disabled={disabled}
+            onCommit={(start) => apply({ ...range, start })}
+          />
+          <NudgeButtons
+            label="Start"
+            disabled={disabled}
+            onNudge={(delta) => apply({ ...range, start: range.start + delta })}
+          />
+        </Stack>
         <NumberInput
           label="Repeats"
           description={`Play ${playsDone + 1} of ${repeats}`}
@@ -72,12 +80,19 @@ export function LoopControls({
             if (typeof value === 'number') onRepeatsChange(clampRepeats(value))
           }}
         />
-        <TimeInput
-          label="End"
-          value={range.end}
-          disabled={disabled}
-          onCommit={(end) => apply({ ...range, end })}
-        />
+        <Stack gap={4}>
+          <TimeInput
+            label="End"
+            value={range.end}
+            disabled={disabled}
+            onCommit={(end) => apply({ ...range, end })}
+          />
+          <NudgeButtons
+            label="End"
+            disabled={disabled}
+            onNudge={(delta) => apply({ ...range, end: range.end + delta })}
+          />
+        </Stack>
       </Group>
     </Stack>
   )
