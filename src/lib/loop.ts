@@ -1,4 +1,4 @@
-import { floorToTenths, roundToTenths } from './time'
+import { floorToHundredths, roundToHundredths } from './time'
 
 export interface LoopRange {
   start: number
@@ -13,9 +13,9 @@ export const MIN_LOOP_LENGTH = 0.5
  * `MIN_LOOP_LENGTH` before `end`. The end never passes the real video length.
  */
 export function clampRange(range: LoopRange, duration: number): LoopRange {
-  const max = floorToTenths(duration)
-  const end = roundToTenths(Math.min(Math.max(range.end, MIN_LOOP_LENGTH), max))
-  const start = roundToTenths(Math.min(Math.max(range.start, 0), end - MIN_LOOP_LENGTH))
+  const max = floorToHundredths(duration)
+  const end = roundToHundredths(Math.min(Math.max(range.end, MIN_LOOP_LENGTH), max))
+  const start = roundToHundredths(Math.min(Math.max(range.start, 0), end - MIN_LOOP_LENGTH))
   return { start: Math.max(0, start), end }
 }
 

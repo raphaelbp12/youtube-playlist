@@ -10,7 +10,7 @@ interface Props {
 }
 
 /**
- * Shows a time as `m:ss.s`. While focused it keeps the typed text as a draft
+ * Shows a time as `m:ss.ss`. While focused it keeps the typed text as a draft
  * and applies it on Enter or blur, so partial input doesn't move the slider.
  */
 export function TimeInput({ label, value, disabled, onCommit }: Props) {
@@ -51,7 +51,7 @@ export function TimeInput({ label, value, disabled, onCommit }: Props) {
         setInvalid(false)
       }}
       onKeyDown={handleKeyDown}
-      error={invalid ? 'Use m:ss.s' : undefined}
+      error={invalid ? 'Use m:ss.ss' : undefined}
     />
   )
 }
